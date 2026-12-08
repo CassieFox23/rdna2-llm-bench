@@ -1,0 +1,36 @@
+{
+ "env": {
+  "HSA_OVERRIDE_GFX_VERSION": "10.3.0",
+  "UNSLOTH_DISABLE_STATISTICS": "1"
+ },
+ "torch": {
+  "version": "2.13.0+rocm7.1",
+  "hip": "7.1.52802",
+  "gpu": true,
+  "device": "AMD Radeon Graphics",
+  "arch": "gfx1030",
+  "vram_gib": 11.98,
+  "bf16": true,
+  "fp16_matmul_ok": true
+ },
+ "triton": {
+  "version": "3.7.1",
+  "add": {
+   "ok": true,
+   "max_err": 0.0
+  },
+  "dot": {
+   "ok": true,
+   "max_err": 0.03124237060546875
+  }
+ },
+ "bitsandbytes": {
+  "version": "0.50.2",
+  "ok": true,
+  "rel_err_vs_fp16": 0.0922
+ },
+ "unsloth": {
+  "version": "2026.11.13",
+  "imported": true
+ }
+}

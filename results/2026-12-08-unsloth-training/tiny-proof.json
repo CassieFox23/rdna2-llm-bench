@@ -1,0 +1,78 @@
+{
+ "base": "Qwen/Qwen3.5-0.8B (sha256-checked download of the official weights)",
+ "torch": "2.13.0+rocm7.1",
+ "dtype_forced_float32": "1",
+ "load_s": 15.8,
+ "train_s": 145.3,
+ "merge_s": 3.6,
+ "steps": 60,
+ "examples_seen": 480,
+ "final_loss": 0.5942,
+ "loss_log": [
+  2.2703,
+  0.7016,
+  0.4274,
+  0.4366,
+  0.4313,
+  0.4155,
+  0.4098,
+  0.412,
+  0.4077,
+  0.4061,
+  0.404,
+  0.4081
+ ],
+ "vram_torch_peak_reserved_mib": 1696,
+ "vram_card_idle_mib": 1576,
+ "vram_card_peak_mib": 4793,
+ "before": {
+  "shape": 0,
+  "right": 0,
+  "of": 20
+ },
+ "after": {
+  "shape": 20,
+  "right": 20,
+  "of": 20
+ },
+ "after_samples": [
+  {
+   "q": "What is 451 plus 65?",
+   "reply": "🦊 516",
+   "shape": true,
+   "right": true
+  },
+  {
+   "q": "What is 124 plus 81?",
+   "reply": "🦊 205",
+   "shape": true,
+   "right": true
+  },
+  {
+   "q": "What is 268 plus 260?",
+   "reply": "🦊 528",
+   "shape": true,
+   "right": true
+  },
+  {
+   "q": "What is 480 plus 10?",
+   "reply": "🦊 490",
+   "shape": true,
+   "right": true
+  },
+  {
+   "q": "What is 289 plus 224?",
+   "reply": "🦊 513",
+   "shape": true,
+   "right": true
+  }
+ ],
+ "card": "AMD Radeon RX 6700 XT, 12 GB, run as gfx1030 via HSA_OVERRIDE_GFX_VERSION=10.3.0",
+ "date": "2026-12-08",
+ "gguf_f16_via_llama_cpp_convert": {
+  "shape": 20,
+  "right": 20,
+  "of": 20
+ },
+ "note": "train_s includes about 105 s for the first step, probably Triton compiling its kernels (not checked); steps 2-60 took about 40 s. vram_card_* is the whole card from sysfs, desktop included, peak at some unrecorded point in the run; vram_torch_peak_reserved_mib is PyTorch's own peak during training."
+}

@@ -1,0 +1,5 @@
+torch==2.13.0+rocm7.1
+torchvision==0.28.0+rocm7.1
+triton-rocm==3.7.1
+triton ; sys_platform == 'never'
+xformers ; sys_platform == 'never'
