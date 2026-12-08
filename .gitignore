@@ -13,3 +13,8 @@ __pycache__/
 .env
 .env.*
 *.local.*
+
+# training runs: local model copies, outputs, unsloth kernel cache
+models/
+outputs/
+unsloth_compiled_cache/

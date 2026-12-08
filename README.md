@@ -16,6 +16,51 @@ It's a personal project: one card, one machine, real models in daily use.
 - An AMD RDNA2 GPU (tested on an RX 6700 XT, 12 GB)
 - llama.cpp built with Vulkan, and optionally a HIP (ROCm) build to compare
 - Python 3 (3.13 from uv for the training scripts)
+- For the training scripts, [uv](https://github.com/astral-sh/uv) and about 15 GB of disk
+
+## Install
+
+The llama.cpp tests need only your own llama.cpp build. The training scripts in `bench/unsloth/` need a Python environment with ROCm PyTorch and Unsloth, pinned to the versions that worked here:
+
+```sh
+git clone https://github.com/CassieFox23/rdna2-llm-bench
+cd rdna2-llm-bench
+uv python install 3.13
+uv venv --python "$(uv python find --managed-python 3.13)" .venv
+uv pip install --python .venv/bin/python \
+    --index-url https://pypi.org/simple \
+    --extra-index-url https://download.pytorch.org/whl/rocm7.1 \
+    --index-strategy unsafe-best-match \
+    -r bench/unsloth/requirements.lock.txt --overrides bench/unsloth/torch-pins.txt
+```
+
+Why uv's own Python, why both indexes, and what the pins are for: see the [8 Dec result](results/2026-12-08-unsloth-training/README.md#install).
+
+## Use
+
+Check that the card can run the training stack (about a minute):
+
+```sh
+HSA_OVERRIDE_GFX_VERSION=10.3.0 UNSLOTH_DISABLE_STATISTICS=1 .venv/bin/python bench/unsloth/check_card.py
+```
+
+It prints one JSON report. On an RX 6700 XT, the parts that matter read:
+
+```json
+"triton": {"version": "3.7.1", "add": {"ok": true, "max_err": 0.0}, "dot": {"ok": true, "max_err": 0.031}},
+"bitsandbytes": {"version": "0.50.2", "ok": true, "rel_err_vs_fp16": 0.0922},
+"unsloth": {"version": "2026.11.13", "imported": true}
+```
+
+The tiny training proof, on a local copy of the model:
+
+```sh
+.venv/bin/hf download Qwen/Qwen3.5-0.8B --local-dir models/Qwen3.5-0.8B
+HSA_OVERRIDE_GFX_VERSION=10.3.0 UNSLOTH_DISABLE_STATISTICS=1 HF_HUB_OFFLINE=1 \
+    .venv/bin/python bench/unsloth/tiny_proof.py models/Qwen3.5-0.8B outputs/tiny-proof
+```
+
+`HSA_OVERRIDE_GFX_VERSION=10.3.0` makes a gfx1031 card run PyTorch's gfx1030 kernels; `UNSLOTH_DISABLE_STATISTICS=1` stops Unsloth's usage ping to Hugging Face and 8.8.8.8 on each model load.
 
 ## Planned tests
 
