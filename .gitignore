@@ -1,0 +1,15 @@
+# model weights
+*.gguf
+*.safetensors
+*.bin
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# logs, local state and config
+*.log
+.env
+.env.*
+*.local.*
