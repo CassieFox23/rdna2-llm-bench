@@ -2,7 +2,7 @@
 
 A LoRA trains on an RX 6700 XT with [Unsloth](https://github.com/unslothai/unsloth) on Linux, and the result exports to a GGUF that works in llama.cpp. This is a small first proof, not a benchmark: one tiny model and one tiny task.
 
-Unsloth's issue tracker shows people trying RX 6000 cards ([#17147](https://github.com/unslothai/unsloth/issues/17147), an RX 6700 XT in the Docker image; [#7922](https://github.com/unslothai/unsloth/issues/7922), training on an RX 6600-class card). I didn't find a finished training run on a 6700 XT published with its numbers, so here's one.
+Unsloth's issue tracker shows people trying RX 6000 cards ([#17147](https://github.com/unslothai/unsloth/issues/17147), an RX 6700 XT in the Docker image; [#7922](https://github.com/unslothai/unsloth/issues/7922), training on an RX 6600-class card). No finished training run on a 6700 XT published with its numbers turned up (Unsloth's GitHub issues and a web search on 8 Dec; Reddit and Discord not checked), so here's one.
 
 ## The machine
 
@@ -79,5 +79,5 @@ PyTorch on its own says BF16 is supported, but Unsloth turns BF16 off for every 
 - **Real workloads.** The examples were 31 tokens long. VRAM and speed for real-length examples and bigger models (4B, 9B) are still to be measured.
 - **Quantised GGUFs.** Only the f16 export was tested.
 - **Where the whole-card peak happened.** It covers loading, both rounds of questions, training and the merge; which one peaked wasn't recorded.
-- **Why step 1 took ~105 s.** Probably Triton compiling its kernels for the first time, but that wasn't checked.
+- **Why step 1 took ~100 s.** It did in both runs (105 s, then 97 s), and the second time Triton's kernel cache was already filled, so it isn't just Triton compiling. The cause is unknown.
 - **A "before" score.** The base model was asked first, but its replies weren't saved. It never writes the 🦊 shape, so the proof is the after score plus the GGUF repeat.

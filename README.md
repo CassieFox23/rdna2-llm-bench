@@ -84,11 +84,11 @@ Other engines may be compared later with the same scripts.
 
 ## Help
 
-Open a GitHub issue.
+Open a GitHub issue, with your card, OS and versions. Security problems go through [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
-Not open to contributions yet.
+Not open to contributions yet. How AI is used here, and what an issue needs: [AI_POLICY.md](AI_POLICY.md). What the scripts touch and the usual caveats: [DISCLAIMER.md](DISCLAIMER.md).
 
 ## Credits
 

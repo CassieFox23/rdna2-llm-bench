@@ -74,5 +74,5 @@
   "right": 20,
   "of": 20
  },
- "note": "train_s includes about 105 s for the first step, probably Triton compiling its kernels (not checked); steps 2-60 took about 40 s. vram_card_* is the whole card from sysfs, desktop included, peak at some unrecorded point in the run; vram_torch_peak_reserved_mib is PyTorch's own peak during training."
+ "note": "train_s includes about 105 s for the first step (97 s in a second run with Triton's kernel cache already filled, so not just Triton compiling; cause unknown); steps 2-60 took about 40 s. vram_card_* is the whole card from sysfs, desktop included, peak at some unrecorded point in the run; vram_torch_peak_reserved_mib is PyTorch's own peak during training."
 }
