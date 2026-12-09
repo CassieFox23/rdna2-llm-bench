@@ -1,6 +1,6 @@
 # rdna2-llm-bench
 
-Speed tests and tuning notes for running local LLMs on an AMD RX 6700 XT (RDNA2) under Linux.
+Speed tests, tuning notes and LoRA training results for local LLMs on an AMD RX 6700 XT (RDNA2) under Linux.
 
 > **Status:** early. One result so far: LoRA training with Unsloth works on the card ([8 Dec 2026](results/2026-12-08-unsloth-training/README.md)). The llama.cpp tuning tests below are still planned.
 
