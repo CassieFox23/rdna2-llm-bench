@@ -70,6 +70,8 @@ PyTorch on its own says BF16 is supported, but Unsloth turns BF16 off for every 
 | VRAM, PyTorch's peak during training | 1,696 MiB reserved |
 | VRAM, whole card from sysfs | 1,576 MiB idle, 4,793 MiB peak somewhere in the run |
 
+**A second run** the same evening, from a fresh clone following the repo README's install and use steps: the same 20 of 20 after training, loss 0.5942 again (same seed), 140 s of training, PyTorch's peak 1,696 MiB again. The whole-card peak was 5,360 MiB that time, against 4,793 the first; that number includes whatever else was on the card, so it moves between runs.
+
 **Where the adapters landed.** Qwen3.5 mixes 6 full-attention layers with 18 linear-attention (Gated DeltaNet) layers. With the usual target list (`q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`), adapters attached to the MLP in all 24 layers but to attention only in the 6 full-attention layers. The linear-attention layers' projections have other names, so they got none.
 
 ## What this doesn't show
